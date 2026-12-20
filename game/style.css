@@ -1,0 +1,39 @@
+/* FROSTLINE stage: one full-window canvas, polar-night page behind it. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #050b18;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1100px 520px at 50% -10%, #12315c 0%, transparent 60%),
+    linear-gradient(#040917, #081426 55%, #0a1a2e);
+}
+#sky {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  background: #071426;
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.65);
+  cursor: crosshair;
+  touch-action: none;
+}
+#fallback {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  margin: 0;
+  color: #9fc3e8;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  text-shadow: 0 1px 8px #000;
+}
